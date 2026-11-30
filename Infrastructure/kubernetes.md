@@ -119,7 +119,11 @@ Worker nodes can be autoscaled. Read about it in GCP document.
 
 ## Self-healing
 
-- LivenessProbe
+- `livenessProbe`: Detects pods failures and restart containers. Does the pod need to be replaced?
+- `startupProbe`: Starting a pod takes a little time, at that time `livenessProbe` is meaningless. So if it's positive, `livenessProbe`s are prevented.
+- `readinessProbe`: Send traffic to the pod only when it is ready. If it's not healthy, and `livenessProbe` is healthy, no traffic is sent to the pod. In this scenario, restarting doesn't help. 
+
+[More explanation is needed]
 
 ## Main resources
 
