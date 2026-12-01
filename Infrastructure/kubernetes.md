@@ -54,6 +54,7 @@ Components:
 - etcd
 
 An example of the harmony: The command of creating a deployment sends a request to the API server. The **API server** authenticates the request and performs it. It creates a deployment object in **etcd** and triggers the deployment controller. **Deployment controller** creates a ReplicaSet. Then, the **ReplicaSet** requests a new pod creation. The **scheduler** decides which worker node, deploy the new pod to. After this, the **kubelet on the selected node** pulls the image and start the container. After deploying, the **Controllers** watch the pods and make sure they are healthy. When a node failes, the pods are moved to another node!!
+
 ### Worker nodes
 
 Components:
@@ -178,13 +179,28 @@ Inspecting cgroups in K8s pods:
 ls -l /sys/fs/cgroup/memory/kubepods/burstable/<pod id >
 ```
 
-### Selector 
+### Selector & Labels
 
 Selector is the main component of service. 
 
 It is used to identify the set of Pods that the Service should target.
 
 Selector works with labels. If a selector has a set of labels A, it **selects** pods with A labels.
+
+Labels are key-value pairs attached with k8s resources. We can assign multiple labels to one resource. 
+
+Consumers of label selectors: 
+- Service
+- Deployment
+- ReplicaSet
+- NetworkPolicy
+
+Labels are used to group and organize resources. They are used to route traffic. Also, Prometheus can use these labels to visualize different resources and add metric to them. 
+
+Deleting resources based on label.
+```bash
+kubectl delete pod -l environment=staging
+```
 
 #### Service 
 
@@ -525,17 +541,6 @@ kubectl describe pod <name of the pod>
 ```
 
 ## Declarative k8s
-
-### Labels
-
-Labels are key-value pairs attached with k8s resources. We can assign multiple labels to one resource. 
-
-Labels are used to group and organize resources. They are used to route traffic. Services use **label selectors**. Also, Prometheus can use these labels to visualize different resources and add metric to them. 
-
-Deleting resources based on label.
-```bash
-kubectl delete pod -l environment=staging
-```
 
 ### Deployment Strategy
 
