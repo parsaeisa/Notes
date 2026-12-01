@@ -117,14 +117,6 @@ In a managed kubernetes, even the k8s admins **don't** have access to control pl
 
 Worker nodes can be autoscaled. Read about it in GCP document. 
 
-## Self-healing
-
-- `livenessProbe`: Detects pods failures and restart containers. Does the pod need to be replaced?
-- `startupProbe`: Starting a pod takes a little time, at that time `livenessProbe` is meaningless. So if it's positive, `livenessProbe`s are prevented.
-- `readinessProbe`: Send traffic to the pod only when it is ready. If it's not healthy, and `livenessProbe` is healthy, no traffic is sent to the pod. In this scenario, restarting doesn't help. 
-
-[More explanation is needed]
-
 ## Main resources
 
 You can see main concepts of k8s in the k8s dashboard : 
@@ -173,25 +165,6 @@ get <resource name>s
 ```
 For almost all of these resources the `oc` (or `kubectl`) has `get` and `delete` commands.
 
-### Limits
-
-When a pod is in the `pending`state, the first thing that comes to our mind is that there is no node which has the required RAM of CPU. but, the other probability is that we determined the limits inefficiently. 
-
-Limits say two important things about our workload:
-- The required resources to run ( for the scheduler ), which is `requests`
-- The maximnum resources that it can consume ( for the kubelet), which is `limits`
-
-```
-spec:
-    containers:
-        requests: 
-            cpu: 10m 
-            memory: 50Mi
-        limits:
-            cpu: 100m
-            memory: 100Mi  
-```
-
 For cpu the unit is 'm' and for the memory is 'Mi'. 'Mi' is representation for **Mebibyte** which is closely related to megabyte (2^20).
 
 > If you do not set the requests value, The k8s will default it to the value of your **limits**. 
@@ -227,7 +200,9 @@ In OKD we use `oc` instead of `kubectl`.
 
 - Service discovery
 
-### HPA
+### Deployment
+
+#### HPA
 It stands for Horizontal pod autoscaler. K8s handles highly-availability in a great level. For autoscaling we use k8s.
 
 Without it, we set the number of instances manually in the deployment file or in our commmands. But the number of required instances may change and not be a constant value. In these cases, we use **Autoscaling**. 
@@ -252,6 +227,35 @@ Autoscaling using HPA with CLI:
 ```bash
 oc autoscale deployment/helloworld --min=2 --max=10 --cpu-percent=240
 ```
+
+#### Limits
+
+When a pod is in the `pending`state, the first thing that comes to our mind is that there is no node which has the required RAM of CPU. but, the other probability is that we determined the limits inefficiently. 
+
+Limits say two important things about our workload:
+- The required resources to run ( for the scheduler ), which is `requests`
+- The maximnum resources that it can consume ( for the kubelet), which is `limits`
+
+```
+spec:
+    containers:
+        requests: 
+            cpu: 10m 
+            memory: 50Mi
+        limits:
+            cpu: 100m
+            memory: 100Mi  
+```
+
+
+#### Self-healing
+
+- `livenessProbe`: Detects pods failures and restart containers. Does the pod need to be replaced?
+- `startupProbe`: Starting a pod takes a little time, at that time `livenessProbe` is meaningless. So if it's positive, `livenessProbe`s are prevented.
+- `readinessProbe`: Send traffic to the pod only when it is ready. If it's not healthy, and `livenessProbe` is healthy, no traffic is sent to the pod. In this scenario, restarting doesn't help. It is not healthy when for example an external service like a database is down.
+
+[More explanation is needed]
+
 
 ### ReplicaSet
 
