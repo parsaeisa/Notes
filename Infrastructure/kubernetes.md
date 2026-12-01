@@ -178,8 +178,15 @@ Inspecting cgroups in K8s pods:
 ls -l /sys/fs/cgroup/memory/kubepods/burstable/<pod id >
 ```
 
+### Selector 
 
-### Service 
+Selector is the main component of service. 
+
+It is used to identify the set of Pods that the Service should target.
+
+Selector works with labels. If a selector has a set of labels A, it **selects** pods with A labels.
+
+#### Service 
 
 If you want expose a pod to the outside world, you have to put it behind a service. It's dangerous to put the pod out on it's own.
 
@@ -199,14 +206,6 @@ kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
 In OKD we use `oc` instead of `kubectl`.
 
 - Service discovery
-
-#### Selector 
-
-Selector is the main component of service. 
-
-It is used to identify the set of Pods that the Service should target.
-
-Selector works with labels. If a selector has a set of labels A, it **selects** pods with A labels.
 
 ### Deployment
 
