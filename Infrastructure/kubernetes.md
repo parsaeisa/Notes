@@ -200,6 +200,14 @@ In OKD we use `oc` instead of `kubectl`.
 
 - Service discovery
 
+#### Selector 
+
+Selector is the main component of service. 
+
+It is used to identify the set of Pods that the Service should target.
+
+Selector works with labels. If a selector has a set of labels A, it **selects** pods with A labels.
+
 ### Deployment
 
 #### HPA
@@ -270,14 +278,6 @@ The role of deployments is to manage the Replicasets. Deployments have versionin
 When we update a deployment we are creating a new ReplicaSet. 
 
 Engineers normally don't write yaml files for ReplicaSets.
-
-### Selector 
-
-Selector is the main component of service. 
-
-It is used to identify the set of Pods that the Service should target.
-
-Selector works with labels. If a selector has a set of labels A, it **selects** pods with A labels.
 
 ### Labels
 
@@ -472,7 +472,9 @@ spec:
 ```
 
 
-#### Secrets  
+#### Secrets 
+
+Secrets are encrypted using **Base64 encoding**.
 
 In our configmaps, we may need to store some passwords . e.g. the username and password for connection to a database . 
 These passwords should not be shown in the configmaps . so we store them in secrets to be available merely for administrators.  
