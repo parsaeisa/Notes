@@ -12,6 +12,7 @@ Topics:
 - [RAG](https://github.com/parsaeisa/Notes/blob/main/AI/AI%20Engineering/RAG.md)
   - [Academic RAG](https://github.com/parsaeisa/Notes/blob/main/AI/AI%20Engineering/RAG_academic.md)
 - [Coding Agents](https://github.com/parsaeisa/Notes/blob/main/AI/AI%20Engineering/CodingAgents.md)
+- [LangGraph](https://github.com/parsaeisa/Notes/blob/main/AI/AI%20Engineering/LangGraph.md)
 
 ## Personal Notes
 
