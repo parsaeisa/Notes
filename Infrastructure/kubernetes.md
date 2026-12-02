@@ -179,50 +179,6 @@ Inspecting cgroups in K8s pods:
 ls -l /sys/fs/cgroup/memory/kubepods/burstable/<pod id >
 ```
 
-### Selector & Labels
-
-Selector is the main component of service. 
-
-It is used to identify the set of Pods that the Service should target.
-
-Selector works with labels. If a selector has a set of labels A, it **selects** pods with A labels.
-
-Labels are key-value pairs attached with k8s resources. We can assign multiple labels to one resource. 
-
-Consumers of label selectors: 
-- Service
-- Deployment
-- ReplicaSet
-- NetworkPolicy
-
-Labels are used to group and organize resources. They are used to route traffic. Also, Prometheus can use these labels to visualize different resources and add metric to them. 
-
-Deleting resources based on label.
-```bash
-kubectl delete pod -l environment=staging
-```
-
-#### Service 
-
-If you want expose a pod to the outside world, you have to put it behind a service. It's dangerous to put the pod out on it's own.
-
-Service is an abstraction layer over pods. You can access pods through their assigned service. 
-
-It has some key points :
-
-- Stable ip address : Pods' ip addresses change contantly, but a service's ip address & DNS name is constat all the time and other connections can be made to it. 
-- Load balancing
-- Headless services: K8s supports headless services which returns the IP address of a pod, then then other services can **directly** interact with that pod. 
-
-- Service Types: 
-
-```
-kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
-```
-In OKD we use `oc` instead of `kubectl`.
-
-- Service discovery
-
 ### Deployment
 
 #### HPA
@@ -294,13 +250,53 @@ When we update a deployment we are creating a new ReplicaSet.
 
 Engineers normally don't write yaml files for ReplicaSets.
 
-### Labels
+### Selector & Labels
 
-Labels are assigned to each object in k8s for querying purposes. With labels we can select objects with desired properties. 
+Selector is the main component of service. 
 
-### Other components of service
+It is used to identify the set of Pods that the Service should target.
 
-Other components configures service's behaviour & **connectivity**.
+Selector works with labels. If a selector has a set of labels A, it **selects** pods with A labels.
+
+Labels are key-value pairs attached with k8s resources. They are assigned to each object in k8s for querying purposes. With labels we can select objects with desired properties. 
+
+We can assign multiple labels to one resource. 
+
+Consumers of label selectors: 
+- Service
+- Deployment
+- ReplicaSet
+- NetworkPolicy
+
+Labels are used to group and organize resources. They are used to route traffic. Also, Prometheus can use these labels to visualize different resources and add metric to them. 
+
+Deleting resources based on label.
+```bash
+kubectl delete pod -l environment=staging
+```
+
+#### Service 
+
+If you want expose a pod to the outside world, you have to put it behind a service. It's dangerous to put the pod out on it's own.
+
+Service is an abstraction layer over pods. You can access pods through their assigned service. 
+
+It has some key points :
+
+- Stable ip address : Pods' ip addresses change contantly, but a service's ip address & DNS name is constat all the time and other connections can be made to it. 
+- Load balancing
+- Headless services: K8s supports headless services which returns the IP address of a pod, then then other services can **directly** interact with that pod. 
+
+- Service Types: 
+
+```
+kubectl expose deployment hello-world-rest-api --type=LoadBalancer --port=8080
+```
+In OKD we use `oc` instead of `kubectl`.
+
+- Service discovery
+
+Other components of services, configure their behaviour & **connectivity**.
 
 - Cluster IP : used for interacting inside the cluster. 
 - Port, Endpoint
