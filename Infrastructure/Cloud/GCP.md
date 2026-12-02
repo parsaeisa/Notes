@@ -30,6 +30,8 @@ Well, the Regional mode obviously seems a better option, when we have **sensitiv
 
 ## Google Kubenetes Engine (GKE)
 
+A cluster of k8s is **on only 1 region**. Not just in GKE, but also in EKS (Amazon). The interaction between control plane and worker nodes should be really fast, which is not possible over more than one region.
+
 - What is release channel?
 
 Seems like managing kubernetes has 5 items:
