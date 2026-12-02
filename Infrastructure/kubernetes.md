@@ -330,6 +330,14 @@ Components like databases, key-value stores , brokers etc.
 
 For example postgre , mariadb , redis, nats, kafka, prometheus, etcd, etc. 
 
+Exact differences to Pods:
+- Persistent storage
+- Stable network identities
+- Ordered deployment/scaling
+
+Why do stable network identities matter?
+Because peer pods in a distributed system need to directly identify and communicate with one another. This direct interaction is essential for operations such as sharding, replication, and leader election (e.g., in etcd, ZooKeeper, and Consul). Similarly, in distributed storage systems (like MinIO and Ceph), nodes must track the exact location where each piece of a file is stored. Finally, unlike stateless workloads, pods in a StatefulSet are not interchangeable—they often hold distinct roles, such as in Primary-Replica (Master-Slave) architectures.
+
 Replication of databases has some points that are mentioned [here](https://github.com/parsaeisa/Notes/tree/main/Software%20engineering/Database#highly-availability)
 
 StatefulSets require **human operations**. But this facts denies many of k8s main concepts like : 
