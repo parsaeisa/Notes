@@ -285,6 +285,8 @@ If you want expose a pod to the outside world, you have to put it behind a servi
 
 Service is an abstraction layer over pods. You can access pods through their assigned service. 
 
+For each service, all the pods in the same namespace are candidates for the service to route traffic to. Among all those pods, a services chooses the ones with a specific **label**.
+
 It has some key points :
 
 - Stable ip address : Pods' ip addresses change contantly, but a service's ip address & DNS name is constat all the time and other connections can be made to it. 
@@ -350,6 +352,10 @@ So here we need an alternative. Those alternatives suppose to be **operators**.
 Kubernetes has **fully automated manner** while manging stateless apps but the concept of operators is defined using StatefulSets. This is because k8s doesn't have required knowledge for managing them.
 
 * stateless apps doesn't have business logic (??)
+
+#### Headless Services
+
+In practice, we use both a StatefulSet for stable identities and a Service for network routing; however, instead of a standard Service, we use a Headless Service (clusterIP: None) so that, rather than randomly load-balancing traffic, Kubernetes creates a dedicated, persistent DNS record for each individual Pod.
 
 ### Operator
 
