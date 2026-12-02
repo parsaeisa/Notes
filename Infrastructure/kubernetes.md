@@ -512,6 +512,16 @@ You can put an endpoint in your project that has a handler. In this handler you 
 Then in that cronjob, you can make a request to that endpoint ( in bash, curl ) in time regulations that you want.
 
 
+### Namespsace
+
+A **logical** seperation to group resources. 
+
+It is logical, physically, all resources are in a same cluster.
+
+For each namespace we can set:
+- Resource quota
+- Shared rources (It is related to monitoring I think, but I'm not sure)
+
 ## Team
 
 Each team consists multiple namespaces. 
