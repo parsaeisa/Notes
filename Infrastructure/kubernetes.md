@@ -569,6 +569,7 @@ Files:
 You can create most of these files using `helm create` command. 
 
 It has a structure : 
+Every manifest applied to a Kubernetes cluster must include the following four root-level fields:
 ```
 apiVersion: 
 kind:
@@ -578,4 +579,28 @@ spec:
     [other key featues of object]
 ```
 
+* **`apiVersion`:** The API group and version of the resource.
+* **`kind`:** The type of resource (e.g., `Pod`, `Deployment`, `Service`).
+* **`metadata`:** Identification details for the resource (e.g., `name`, `namespace`, and `labels`).
+* **`spec`:** The desired state and technical configuration of the resource.
+
 We talk to k8s within manifests. I use **helm** for deploying applications. You can read about helm [here](https://github.com/parsaeisa/Notes/blob/main/DevOps/Helm.md)
+
+### ApiVersion
+
+`apiVersion` specifies to which schema should kubernetes API validate the yaml file.
+
+`apiVersion` for some resources is simply `v1` and for some others can be `GROUP/VERSION`:
+- Core API Group: These are resources which existed ever since the birthday of k8s.
+    - `Pod`, `Service`, `Namespace`, `ConfigMap`, `Secret`, `Node`
+- Named API Groups: Newer resources are categorized by functional domain (e.g., `apps/v1` for `Deployment` and `ReplicaSet`, or `networking.k8s.io/v1` for `Ingress`).
+
+Kubernetes API versions progress through three maturity levels to manage changes without breaking existing systems:
+
+| Version Level | Example | Status & Usage |
+| --- | --- | --- |
+| **Alpha** | `v1alpha1` | Experimental; may change or be removed without notice in future releases. |
+| **Beta** | `v1beta1` | Tested and more stable; typically used for new features before finalization. |
+| **Stable (GA)** | `v1` or `apps/v1` | Fully stable and officially supported for production environments. |
+
+**Practical Note:** If you upgrade your Kubernetes cluster and use a deprecated `apiVersion` (such as `extensions/v1beta1` for a Deployment), the API server will reject the manifest with an unsupported version error. You can run `kubectl api-resources` to list all available resources and their valid `apiVersion`s in your cluster.
