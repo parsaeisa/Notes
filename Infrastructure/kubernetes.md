@@ -91,6 +91,10 @@ Kubelet is a deamon on each node which is responsible for pods health.
 
 K8s does NOT implement the Network. 
 
+### `etcd`
+
+It used Raft acoomolation algorithm. 
+
 
 ## K8s administration
 
