@@ -546,7 +546,11 @@ Namespaces can be joined to teams and being removed from it.
 
 ## Deamonset
 
-Deamonset is used when we want to add a process to every cluster in kubernetes.
+Deamonset is used when we want to add a process, a piece of software to every cluster in kubernetes.
+
+When a new node is created, the pod created by deamonset is added to it directly. 
+
+This is usefull for monitoring purposes. With monitoring tools such as Fluentd, Prometheus and CNI networking plugins.
 
 
 ## Controllers
