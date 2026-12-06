@@ -536,6 +536,14 @@ For each namespace we can set:
 - Resource quota
 - Shared rources (It is related to monitoring I think, but I'm not sure)
 
+## Pod Disruption Budget
+
+It is a new resource (`kind: PodDisruptionBudget`) which set the minimum available pods. Using it you can configure one of these:
+- MinAvailable
+- MaxUnavailable 
+
+They can be either percentages (`80%`) or number of pods.
+
 ## Team
 
 Each team consists multiple namespaces. 
