@@ -107,3 +107,36 @@ If you are using Standard, use SpotVMs and **Comitted use discounts**. Choose ri
 - K8s releases and cluster upgrades: It is a managed upgrade experience with multiple channels (rapid, regular, stable). With it we can make sure that k8s is up to dated with it's latest version. 
 - Confidential GKE Nodes
 - GKE sandbox: For undtrusted workloads.
+
+## Machine Configuration
+
+There are different machine families:
+- General Purpose
+- Compute Optimized
+- Memory Optimized
+- Storage Optimized
+- GPU
+- TPU
+
+For each of above there is a list. For example for "General Purpose" family we have these configurations:
+
+| Series | Description | vCPUs |
+| :--- | :--- | :--- |
+| C4 | Consistently high performance | 2 - 288 |
+| C4A | Arm-based consistently high performance | 1 - 72 |
+| C4D | Consistently high performance | 2 - 384 |
+| N4 | Flexible & cost-optimized | 2 - 80 |
+| N4A | Arm-based flexibility & cost optimization | 1 - 64 |
+| N4D | Flexible & cost-optimized | 2 - 96 |
+| C3 | Consistently high performance | 4 - 192 |
+| C3D | Consistently high performance | 4 - 360 |
+| E2 | Low cost, day-to-day computing | 0.25 - 32 |
+| N2 | Balanced price & performance | 2 - 128 |
+| N2D | Balanced price & performance | 2 - 224 |
+| T2A | Scale-out workloads | 1 - 48 |
+| T2D | Scale-out workloads | 1 - 60 |
+| N1 | Balanced price & performance | 0.5 - 96 |
+
+And for each of them we have different **machine types**, in which you can configure Cores and Memory.
+
+## Zones
