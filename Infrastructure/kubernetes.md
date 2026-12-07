@@ -644,3 +644,64 @@ Kubernetes API versions progress through three maturity levels to manage changes
 | **Stable (GA)** | `v1` or `apps/v1` | Fully stable and officially supported for production environments. |
 
 **Practical Note:** If you upgrade your Kubernetes cluster and use a deprecated `apiVersion` (such as `extensions/v1beta1` for a Deployment), the API server will reject the manifest with an unsupported version error. You can run `kubectl api-resources` to list all available resources and their valid `apiVersion`s in your cluster.
+
+## CRD
+
+For writing CRDs, I think these frameworks are used:
+- Operator SDK
+- Kubebuilder
+
+### An Example
+Let's say we want to build something so that AI engineers could run their AI agents. We want them to be able to give a yaml file like this: 
+```yml
+apiVersion: ai.trivago.com/v1alpha1
+kind: AIAgent
+metadata:
+  name: hotel-deal-analyzer
+  namespace: search-team
+spec:
+  modelRef:
+    name: qwen-2-5-32b-instruct
+    maxTokens: 4096
+    temperature: 0.1
+
+  messaging:
+    natsStream: "AGENT_HOTEL_EVENTS"
+    consumerGroup: "deal-analyzer-workers"
+
+  tools:
+    - name: hotel-pricing-api
+      readOnly: true
+    - name: user-preferences-db
+      readOnly: true
+
+  scaling:
+    minReplicas: 2
+    maxReplicas: 10
+    targetPendingMessages: 50
+  rolloutStrategy:
+    type: Canary
+    stepWeight: 20
+```
+
+What Happens Under the Hood (Inside the Golang Operator)
+
+Using **Go** (typically built with **Kubebuilder** or **Operator SDK**), a platform engineer writes a Kubernetes controller that watches for `AIAgent` resources. When the YAML manifest is applied, the controller triggers its **Reconcile Loop** to execute four concrete actions:
+
+1. **Workload & Rollout Provisioning:** Generates an Argo Rollout (or Kubernetes Deployment) configured with the specified canary weights (`stepWeight: 20`), container image, and horizontal scaling rules (`minReplicas: 2`, `maxReplicas: 10`).
+2. **NATS Messaging Setup:** Connects to the NATS cluster API to automatically provision the `AGENT_HOTEL_EVENTS` stream, configure the `deal-analyzer-workers` consumer group, and bind message retention policies.
+3. **AI Gateway & Security Wiring:** Registers a scoped service identity in the internal AI Gateway, generates short-lived credentials, injects them into the agent pod via Kubernetes Secrets/Vault, and enforces routing rules to the `qwen-2-5-32b-instruct` endpoint and allowed read-only tools.
+4. **Automated Observability:** Deploys a Prometheus `ServiceMonitor` resource targeting the agent’s metrics port to scrape token usage, request latency, and NATS queue lag, automatically populating pre-built Grafana dashboards.
+
+#### Implementation
+For implementing such operator, we use `Kubebuilder`, or it's underneath library `controller-runtime`.
+
+The entire architecture and implementation of a Kubernetes Operator revolves around a continuous control loop known as the **Reconciliation Loop**, which constantly works to align the cluster's **Current State** with the **Desired State** defined in the user's YAML manifest.
+
+Project Structure (Scaffolded via Kubebuilder): Running `kubebuilder init` followed by `kubebuilder create api` generates three core components:
+
+* **`api/v1alpha1/aiagent_types.go`:** Defines the Go structs representing the CRD schema (`Spec` and `Status` fields).
+* **`internal/controller/aiagent_controller.go`:** Contains the core reconciliation logic (the `Reconcile` function) responsible for provisioning, updating, and cleaning up dependent resources.
+* **`cmd/main.go`:** The entry point that initializes the `Manager`, sets up the in-memory cache/informers, and registers the controller with the Kubernetes API Server.
+
+See the files in `CRD` directory.
