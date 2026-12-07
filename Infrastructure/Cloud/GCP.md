@@ -140,3 +140,17 @@ For each of above there is a list. For example for "General Purpose" family we h
 And for each of them we have different **machine types**, in which you can configure Cores and Memory.
 
 ## Zones
+
+## KMS
+**K**ey **M**anagement **S**ervice. 
+
+### Encryption
+
+Before talking about Databases and Storages, we need to understand encryption. 
+
+Data can have these states:
+- Data in rest: When it is simply in a Database, backup, archive, anything.
+- Data in motion: When data is being transferred
+  - In and out of Cloud: Security is much more important here than "Within Cloud".
+  - within Cloud
+- Data in use: e.g. the data in RAM
