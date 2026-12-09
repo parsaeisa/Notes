@@ -166,3 +166,37 @@ Data can have these states:
   - In and out of Cloud: Security is much more important here than "Within Cloud".
   - within Cloud
 - Data in use: e.g. the data in RAM
+
+## Storage
+
+### Block Storage
+
+Our hard disks (Which are attached to our computers) are block storages.
+
+New names:
+- Direct-attached storage (DAS)
+- Storage Area Network (SAN): High speed network. Used by high performance databases.
+
+Block Storages on GCP:
+- Persistent Disks:
+  - Network storages. They can be presented on a different host
+  - More durable
+  - Very flexible. The size can change in use. 
+  - Regional PDs are 2x more expensive than regional zones.
+  - They can be attached to or detached from a VM
+  - Usecase: run your own Database
+  - They support snapshots (unlike Local SSDs)
+- Local SSDs:
+  - Physically attached to an instance --> lifecycle tied to a VM instance --> It's temporary
+  - Lower latencies
+  - Only few machine types support it (e.g. E2 doesn't)
+  - SCSI and NVMe interfaces
+  - Larger SSDS require move vCPUs
+
+We can attach these disks while creating a new VM instance.
+### File Storage
+
+For example a video-editting application.
+
+File Storages on GCP: 
+- Filestore
