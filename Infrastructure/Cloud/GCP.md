@@ -144,6 +144,18 @@ And for each of them we have different **machine types**, in which you can confi
 ## KMS
 **K**ey **M**anagement **S**ervice. 
 
+We can at first create a **key ring**, and then inside that keyring, we create a **key**. This key is used to encrypt and decrypt the data.
+
+When creating VM instances, disks, etc, we can use this key usually in **Advanced Configuration** section.
+
+Google encrypts all disks by default, but retains control of the keys. Creating and assigning your own key in Cloud KMS (Customer-Managed Encryption Key) grants three specific capabilities:
+
+* **Access Control & Immediate Revocation (Kill Switch):** Disabling or destroying the key in KMS immediately prevents Google from decrypting the disk data, stopping the VM and rendering the data permanently unreadable.
+* **Automated Key Rotation:** You can enforce organizational compliance policies by configuring the key to rotate automatically on a set schedule (e.g., every 30 or 90 days).
+* **Granular Audit Logs:** Cloud KMS logs record exactly which service or user accessed the key to read or write disk data, along with the exact timestamp.
+
+For deleting a key, if you just delete a key and don't disable it's rotation period, the key would get re-created after that period. 
+
 ### Encryption
 
 Before talking about Databases and Storages, we need to understand encryption. 
