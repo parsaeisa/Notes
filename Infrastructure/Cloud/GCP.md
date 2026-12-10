@@ -204,3 +204,40 @@ For example a video-editting application.
 
 File Storages on GCP: 
 - Filestore
+
+## Networking
+
+## Designing
+
+Break the problem down to 5 layers:
+- Networking & Perimeter Security
+- Encryption
+- Compute Layer
+- Database Layer
+- Storage
+
+### Reources
+
+#### Official Google Cloud Resources
+
+* **Google Cloud Architecture Center (`[cloud.google.com/architecture](https://cloud.google.com/architecture)`):** Primary hub containing hundreds of reference architectures categorized by industry and domain (Networking, GKE, Security), complete with diagrams, service trade-offs, and Terraform code.
+* **Enterprise Foundations Blueprint & Application Deployment:** Step-by-step security blueprints within the Architecture Center showing how to integrate VPCs, Cloud KMS, Cloud Armor, and GKE.
+* **Google Cloud YouTube Channel (Architecture & Engineering Playlists):** Short whiteboard/slide walkthroughs by Google engineers breaking down real-world scaling and system design scenarios.
+
+#### Interview & Practice Resources
+
+* **`donnemartin/system-design-primer` (GitHub):** The standard framework for structuring system design interview answers across Compute, Network, Storage, Security, and trade-offs.
+* **ByteByteGo & `diagrams.net` (draw.io):** ByteByteGo provides clear architectural breakdowns, while `diagrams.net` includes official GCP icon sets and pre-built GCP cloud templates.
+* **GCP Professional Cloud Architect Case Studies:** Official Google exam scenarios (**Mountkirk Games**, **TerramEarth**, **EHR Healthcare**, and **Helicopter Racing League**)—reviewing their solutions teaches exact interview-style architectural reasoning.
+
+**Quick Start:** Search for `GKE multi-regional architecture` or `Three-tier web app` in the Google Cloud Architecture Center to study interview-grade diagrams and rationales.
+
+### GCP Network toolbox
+
+- Core Infrastructure & Routing
+  - VPC: Virtual Private Cloud. Unlike other cloud platforms, it is global and can be in multiple regions. But subnets are only in one region. 
+- Load Balancing & Content Delivery
+- Network Security & Perimeter
+- DNS
+- Hybrid & Multi-Cloud Connectivity
+- Network Observability & Diagnostics
