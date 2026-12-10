@@ -220,7 +220,7 @@ Break the problem down to 5 layers:
 
 #### Official Google Cloud Resources
 
-* **Google Cloud Architecture Center (`[cloud.google.com/architecture](https://cloud.google.com/architecture)`):** Primary hub containing hundreds of reference architectures categorized by industry and domain (Networking, GKE, Security), complete with diagrams, service trade-offs, and Terraform code.
+* **Google Cloud Architecture Center (`[cloud.google.com/architecture](https://cloud.google.com/architecture)`, `https://docs.cloud.google.com/docs`):** Primary hub containing hundreds of reference architectures categorized by industry and domain (Networking, GKE, Security), complete with diagrams, service trade-offs, and Terraform code.
 * **Enterprise Foundations Blueprint & Application Deployment:** Step-by-step security blueprints within the Architecture Center showing how to integrate VPCs, Cloud KMS, Cloud Armor, and GKE.
 * **Google Cloud YouTube Channel (Architecture & Engineering Playlists):** Short whiteboard/slide walkthroughs by Google engineers breaking down real-world scaling and system design scenarios.
 
